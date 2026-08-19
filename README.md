@@ -1,78 +1,101 @@
-# my-adhd-caveman
+<p align="center">
+  <img src="assets/logo.png" alt="my-adhd-caveman" width="168" height="168" />
+</p>
 
-ADHD shape + caveman diction. Action first. Numbered terse steps. Fluff dies. Structure stays.
+<h1 align="center">my-adhd-caveman</h1>
 
-Does **not** need [i-have-adhd](https://github.com/ayghri/i-have-adhd) or [caveman](https://github.com/JuliusBrussee/caveman) installed. This file is the whole skill.
+<p align="center">
+  <b>ADHD shape + caveman diction</b><br />
+  Action first. Numbered terse steps. Fluff dies. Structure stays. Fewer tokens.
+</p>
 
-## What changes
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/SteinsFu/my-adhd-caveman?style=flat-square" alt="MIT License" /></a>
+  <a href="https://github.com/SteinsFu/my-adhd-caveman/stargazers"><img src="https://img.shields.io/github/stars/SteinsFu/my-adhd-caveman?style=flat-square" alt="GitHub stars" /></a>
+  <img src="https://img.shields.io/badge/clients-Cursor%20·%20Claude%20·%20Codex%20·%20Gemini%20·%20Hermes-111827?style=flat-square" alt="Works with Cursor, Claude, Codex, Gemini, Hermes" />
+</p>
 
-**Before**
+<p align="center">
+  <a href="#install">Install</a> ·
+  <a href="#always-on-optional">Always-on (optional)</a> ·
+  <a href="#what-it-does">What it does</a> ·
+  <a href="#commands">Commands</a> ·
+  <a href="./INSTALL.md">Full docs</a>
+</p>
 
-> Great question! Let me think about this. Your auth flow has a few moving pieces: the middleware, the token verification, and the cookie handling. Looking at `src/auth.ts`, the `verifyToken` function (around lines 42-58) seems to be using an older API. One approach would be to rewrite that function. After making the change, you'd want to run the auth tests. Hope this helps!
+A skill for your coding agent. Stops it from burying the answer in preamble. Numbered steps stay. Extra words go: fewer output tokens, and a shorter chat for the next turn to re-read.
 
-**After**
+Self-contained. Does **not** need [i-have-adhd](https://github.com/ayghri/i-have-adhd) or [caveman](https://github.com/JuliusBrussee/caveman) installed.
 
-> Edit `src/auth.ts:42`. Change `<` to `<=` on expiry check.
->
-> 1. Open `src/auth.ts`
-> 2. In `verifyToken` (lines 42–58), use `<=`
-> 3. Run `npm test -- auth.spec.ts`
->
-> Next: run that test. Paste first failing line if any.
+---
 
-## Install the skill
+## What it does
 
-Installing the skill **does not** turn it on for every chat. You invoke it with `/my-adhd-caveman` (Codex: `$my-adhd-caveman`).
+<table>
+<tr>
+<th width="50%">Before (83 tokens)</th>
+<th width="50%">After (69 tokens)</th>
+</tr>
+<tr valign="top">
+<td>
 
-**Any agent-skills client** (Cursor, Copilot, Windsurf, Cline, Amp, …):
+Great question! Let me think about this. Your auth flow has a few moving pieces: the middleware, the token verification, and the cookie handling. Looking at `src/auth.ts`, `verifyToken` (around lines 42–58) seems to use an older API. One approach would be to rewrite that function. After making the change, you'd want to run the auth tests. Hope this helps!
+
+</td>
+<td>
+
+Edit `src/auth.ts:42`. Change `<` to `<=` on expiry check.
+
+1. Open `src/auth.ts`
+2. In `verifyToken` (lines 42–58), use `<=`
+3. Run `npm test -- auth.spec.ts`
+
+Next: run that test. Paste first failing line if any.
+
+</td>
+</tr>
+</table>
+
+Full rules: [`skills/my-adhd-caveman/SKILL.md`](./skills/my-adhd-caveman/SKILL.md).
+
+1. Lead with the next action.
+2. Number multi-step work. Cap 5.
+3. End with one next action (under two minutes).
+4. Progress = one line, not a recap.
+5. Drop fluff. Keep structure.
+
+---
+
+## Install
+
+- Installing the skill **does not** turn it on for every chat. 
+- Invoke it with `/my-adhd-caveman` (Codex: `$my-adhd-caveman`).
+
+**Most clients** (Cursor, Copilot, Windsurf, Cline, Amp, …):
 
 ```bash
 npx skills add SteinsFu/my-adhd-caveman -g
 ```
 
-`-g` = user-wide. Drop `-g` to install in the current project only. Add `-a cursor` (or another profile) to target one client.
+`-g` = user-wide. Drop `-g` for this project only.
 
-**Claude Code**
+| Client                  | Command                                                                                                                  |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| **Claude Code**         | `claude plugin marketplace add SteinsFu/my-adhd-caveman && claude plugin install my-adhd-caveman@my-adhd-caveman`        |
+| **Codex**               | `codex plugin marketplace add SteinsFu/my-adhd-caveman --ref master && codex plugin add my-adhd-caveman@my-adhd-caveman` |
+| **Hermes**              | `hermes skills install SteinsFu/my-adhd-caveman/skills/my-adhd-caveman`                                                  |
+| **Gemini CLI** (opt-in) | copy [`gemini.toml`](./skills/my-adhd-caveman/agents/gemini.toml) → `~/.gemini/commands/my-adhd-caveman.toml`            |
 
-```bash
-claude plugin marketplace add SteinsFu/my-adhd-caveman
-claude plugin install my-adhd-caveman@my-adhd-caveman
-```
+Update, uninstall, and more clients: **[INSTALL.md](./INSTALL.md)**.
 
-Then type `/my-adhd-caveman`.
-
-**Codex**
-
-```bash
-codex plugin marketplace add SteinsFu/my-adhd-caveman --ref master
-codex plugin add my-adhd-caveman@my-adhd-caveman
-```
-
-Then type `$my-adhd-caveman`.
-
-**Gemini CLI** (opt-in command, not the extension)
-
-```bash
-mkdir -p ~/.gemini/commands
-curl -fsSL https://raw.githubusercontent.com/SteinsFu/my-adhd-caveman/master/skills/my-adhd-caveman/agents/gemini.toml \
-  -o ~/.gemini/commands/my-adhd-caveman.toml
-```
-
-Then type `/my-adhd-caveman`.
-
-**Hermes**
-
-```bash
-hermes skills install SteinsFu/my-adhd-caveman/skills/my-adhd-caveman
-```
-
-Per-client install, update, and uninstall: [INSTALL.md](./INSTALL.md).
+---
 
 ## Always-on (optional)
 
 Skip this section if you only want the skill when you type `/my-adhd-caveman`.
 
-Always-on is a **separate** step. Skills have no `alwaysApply`. You copy a short rule into the client's persistent instructions.
+- The skill itself has no `alwaysApply`. 
+- Always-on is a **separate** step: copy a short rule into the client's persistent instructions.
 
 **Cursor**
 
@@ -82,42 +105,51 @@ curl -fsSL https://raw.githubusercontent.com/SteinsFu/my-adhd-caveman/master/rul
   -o ~/.cursor/rules/my-adhd-caveman.mdc
 ```
 
-Or: Settings → Rules → User Rules, paste [rules/always-on.md](./rules/always-on.md).
+Or: Settings → Rules → User Rules, paste [`rules/always-on.md`](./rules/always-on.md).
 
-**Everyone else:** paste [rules/always-on.md](./rules/always-on.md) into that client's instructions file (`CLAUDE.md`, `~/.codex/AGENTS.md`, `~/.gemini/GEMINI.md`, workdir `AGENTS.md`, `.github/copilot-instructions.md`, …). Table in [INSTALL.md](./INSTALL.md#always-on-optional).
+**Other clients:** paste [`rules/always-on.md`](./rules/always-on.md) into that client's instructions file: 
+- `CLAUDE.md`
+- `~/.codex/AGENTS.md`
+- `~/.gemini/GEMINI.md`
+- workdir `AGENTS.md`
+- `.github/copilot-instructions.md`. 
 
-**Gemini CLI exception:** `gemini extensions install https://github.com/SteinsFu/my-adhd-caveman` loads `GEMINI.md` and **is** always-on. Use the command-file install above if you want opt-in instead.
+Paths: [INSTALL.md](./INSTALL.md#always-on-optional).
+
+> **Gemini CLI exception:** `gemini extensions install https://github.com/SteinsFu/my-adhd-caveman` loads `GEMINI.md` and **is** always-on. Use the command-file install above if you want opt-in.
 
 Off in a session: `stop adhd-caveman` or `normal mode`.
 
-## `rules/` — do other clients need it?
+<details>
+<summary><b>Do other clients need the <code>rules/</code> folder?</b></summary>
 
-**No.** `rules/` is copy-paste templates. No client auto-loads that folder.
+No. `rules/` is copy-paste templates. No client auto-loads that folder.
 
 - `cursor.mdc` is Cursor-only (`.mdc` + `alwaysApply`).
-- Other clients never read `rules/`. They need their own instructions file. Same words, different path. Details: [rules/README.md](./rules/README.md).
+- Claude, Codex, Gemini, Hermes, Copilot never scan the repo `rules/` folder. Same words, in their own instructions file.
+
+Details: [`rules/README.md`](./rules/README.md).
+</details>
+
+---
 
 ## Commands
 
-| Say | Effect |
-|---|---|
-| `/my-adhd-caveman` | On for this session |
-| `/my-adhd-caveman lite\|full\|ultra\|wenyan-lite\|wenyan-full\|wenyan-ultra` | Diction only. Shape stays |
-| `stop adhd-caveman` / `stop my-adhd-caveman` / `normal mode` | Off |
+| Say                                            | Effect                    |
+| ---------------------------------------------- | ------------------------- |
+| `/my-adhd-caveman`                             | On for this session       |
+| `/my-adhd-caveman lite\|full\|ultra\|wenyan-*` | Diction only. Shape stays |
+| `stop adhd-caveman` / `normal mode`            | Off                       |
 
-Default diction: **full**. Code, commits, PRs, docs stay normal prose.
+Default diction: **full**. Code, commits, PRs, and docs stay normal prose.
+
+---
 
 ## Credits
 
-Combines two skills. Neither is required at runtime.
-
-- Shape: [ayghri/i-have-adhd](https://github.com/ayghri/i-have-adhd) — action first, numbered steps, one next action.
-- Diction: [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman) — drop fluff, fragments, fewer tokens.
-
-Conflict rule: **actionability outranks economy**. Numbered steps never get dropped to save tokens.
-
-i-have-adhd is loosely based on *The Adult ADHD Tool Kit* by J. Russell Ramsay and Anthony L. Rostain.
+- **Shape:** [ayghri/i-have-adhd](https://github.com/ayghri/i-have-adhd), action first, numbered steps, one next action
+- **Diction:** [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman), drop fluff, fragments, fewer tokens
 
 ## License
 
-MIT.
+[MIT](./LICENSE)
