@@ -1,0 +1,12 @@
+{
+  "name": "my-adhd-caveman",
+  "version": "0.1.0",
+  "description": "ADHD-friendly structure plus caveman diction: action first, numbered terse steps, fewer tokens.",
+  "license": "MIT",
+  "homepage": "https://github.com/SteinsFu/my-adhd-caveman",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "my-adhd-caveman",
+    "shortDescription": "ADHD-friendly numbered steps with caveman diction for Kimi Code CLI"
+  }
+}

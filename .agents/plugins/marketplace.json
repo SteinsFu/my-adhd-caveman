@@ -1,0 +1,21 @@
+{
+  "name": "my-adhd-caveman",
+  "interface": {
+    "displayName": "my-adhd-caveman"
+  },
+  "plugins": [
+    {
+      "name": "my-adhd-caveman",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/SteinsFu/my-adhd-caveman.git",
+        "ref": "master"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

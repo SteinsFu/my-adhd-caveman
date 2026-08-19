@@ -1,0 +1,17 @@
+{
+  "$schema": "https://www.schemastore.org/claude-code-marketplace.json",
+  "name": "my-adhd-caveman",
+  "description": "ADHD shape + caveman diction for Claude Code. Action first, numbered terse steps.",
+  "owner": {
+    "name": "SteinsFu",
+    "url": "https://github.com/SteinsFu"
+  },
+  "plugins": [
+    {
+      "name": "my-adhd-caveman",
+      "description": "ADHD-friendly structure plus caveman diction: action first, numbered terse steps, fewer tokens.",
+      "source": "./",
+      "category": "productivity"
+    }
+  ]
+}

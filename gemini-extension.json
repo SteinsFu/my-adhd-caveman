@@ -1,0 +1,6 @@
+{
+  "name": "my-adhd-caveman",
+  "version": "0.1.0",
+  "description": "ADHD shape + caveman diction for Gemini CLI: action first, numbered terse steps, fewer tokens.",
+  "contextFileName": "GEMINI.md"
+}

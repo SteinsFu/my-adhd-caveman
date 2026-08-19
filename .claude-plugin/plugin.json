@@ -1,0 +1,9 @@
+{
+  "name": "my-adhd-caveman",
+  "version": "0.1.0",
+  "description": "ADHD-friendly structure plus caveman diction: action first, numbered terse steps, fewer tokens.",
+  "author": {
+    "name": "SteinsFu",
+    "url": "https://github.com/SteinsFu"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "name": "my-adhd-caveman",
+  "version": "0.1.0",
+  "description": "ADHD-friendly structure plus caveman diction for Codex: action first, numbered terse steps, fewer tokens.",
+  "author": {
+    "name": "SteinsFu",
+    "url": "https://github.com/SteinsFu"
+  },
+  "homepage": "https://github.com/SteinsFu/my-adhd-caveman",
+  "repository": "https://github.com/SteinsFu/my-adhd-caveman",
+  "license": "MIT",
+  "keywords": [
+    "adhd",
+    "caveman",
+    "output-style",
+    "productivity",
+    "skills",
+    "codex"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "my-adhd-caveman",
+    "shortDescription": "Action-first numbered steps, caveman diction",
+    "longDescription": "Shape Codex responses with ADHD-friendly structure (action first, numbered steps, one next action) and caveman diction (drop fluff, fewer tokens).",
+    "developerName": "SteinsFu",
+    "category": "Productivity",
+    "capabilities": ["Instructions"],
+    "websiteURL": "https://github.com/SteinsFu/my-adhd-caveman",
+    "defaultPrompt": [
+      "Use my-adhd-caveman for this task.",
+      "Make this answer action-first, numbered, and terse.",
+      "Keep the numbered steps. Drop the fluff."
+    ]
+  }
+}
